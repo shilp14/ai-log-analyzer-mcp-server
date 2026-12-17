@@ -1,0 +1,39 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: ai-log-analyzer-mcp-server
+
+  ai:
+    mcp:
+      server:
+        name: ai-log-analyzer-mcp
+        version: 1.0.0
+        type: SYNC
+        protocol: STREAMABLE
+        annotation-scanner:
+          enabled: true
+
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ai-log-analyzer
+
+app:
+    security:
+      audience: ai-log-analyzer-mcp
+      client-id: ai-log-analyzer-mcp
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: never
