@@ -26,7 +26,10 @@ app:
     security:
       audience: ai-log-analyzer-mcp
       client-id: ai-log-analyzer-mcp
-
+    loki:
+      base-url: http://localhost:3100
+      query-timeout: 10s
+      max-results: 500
 
 management:
   endpoints:
@@ -37,3 +40,5 @@ management:
   endpoint:
     health:
       show-details: never
+
+
